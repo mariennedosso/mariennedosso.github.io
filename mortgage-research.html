@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fair Today, Fair Tomorrow? | Marienne Dosso</title>
+<meta name="description" content="Case study: temporal stability of accuracy and fairness in mortgage lending models.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fffdf9; --soft:#f3ece2; --line:#e8dfd2;
+  --ink:#2b1f1a; --text:#4a3d36; --muted:#86776c;
+  --accent:#8c2f39; --accent-soft:#f4e3e3; --ok:#2f7a4f;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+em.hl{font-style:italic;color:var(--accent)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.menu{display:flex;align-items:center;gap:28px;font-size:15px}
+.menu a{color:var(--text)}
+.menu a:hover,.menu a.active{color:var(--accent);text-decoration:none}
+.pill{background:var(--ink);color:#fff !important;padding:9px 18px;border-radius:999px;font-weight:500}
+.pill:hover{background:var(--accent)}
+
+/* buttons, tags */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:.2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);text-decoration:none}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--soft);text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,122,79,.15)}
+
+/* sections */
+section{padding:84px 0}
+.num{font-family:var(--serif);color:var(--accent);font-size:15px;margin-bottom:4px}
+h2{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+h3{font-family:var(--serif);font-weight:400;color:var(--ink)}
+
+/* placeholder image */
+.shot{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2b1f1a,#4a2a2e);color:#e9d9cf;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative;overflow:hidden}
+.shot::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.shot b{font-family:var(--serif);font-weight:400;font-size:20px;position:relative;z-index:1}
+.shot .big{font-family:var(--serif);font-size:40px;line-height:1.05;color:#fff;position:relative;z-index:1}
+.shot .big i{color:#e9a7ad;font-style:normal}
+.shot.pic{padding:0;background:#fff;border:1px solid var(--line)}
+.shot.pic::after{display:none}
+.shot.pic img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.shot.pic.fit img{object-fit:contain;padding:8px}
+figure img.full{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot small{font-size:12px;opacity:.7;position:relative;z-index:1}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  h2{font-size:32px}
+  .menu a.hide{display:none}
+  .menu{gap:16px}
+}
+
+.head{padding:56px 0 34px}
+.back{font-size:14px;font-weight:500}
+.head .date{color:var(--muted);font-size:14px;margin-top:22px}
+.head h1{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1.05;color:var(--ink);margin:6px 0 10px}
+.head .tagline{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--accent);margin-bottom:20px}
+.head .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0 36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .v{font-family:var(--serif);font-size:38px;color:var(--ink);line-height:1.15}
+.stat .v span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:200px 1fr;gap:56px;padding-bottom:90px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.toc a{display:block;padding:5px 0;color:var(--text)}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc a b{color:var(--accent);font-weight:500;margin-right:6px}
+article{max-width:740px}
+article .blk{margin-bottom:56px;scroll-margin-top:96px}
+article .num{margin-bottom:0}
+article h2{font-size:32px;margin-bottom:14px}
+article p{margin-bottom:14px;font-size:17px}
+article ul{margin:0 0 14px 20px}
+article li{margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.q b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums}
+figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:10px 0 20px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.key{background:var(--ink);color:#f1e6dc;border-radius:18px;padding:28px 30px}
+.key p{color:#f1e6dc;margin:0;font-family:var(--serif);font-size:21px;line-height:1.45}
+.key em{color:#f0b7bc}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .stats{grid-template-columns:1fr}
+  .head h1{font-size:40px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">M<span>.</span>D</a>
+  <div class="menu">
+    <a href="index.html" class=" hide">Home</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="Marienne_Dosso_Resume.pdf" target="_blank" class="hide">Resume</a>
+    <a href="index.html#contact" class="pill">Let's talk</a>
+  </div>
+</div></nav>
+
+<div class="wrap head">
+  <a class="back" href="portfolio.html">← Back to portfolio</a>
+  <div class="date">Aug 2026 – Present · Independent research</div>
+  <h1>Fair Today, Fair Tomorrow?</h1>
+  <div class="tagline">Temporal stability of accuracy and fairness in mortgage lending models</div>
+  <div class="tags"><span class="tag">Algorithmic fairness</span><span class="tag">Model drift</span><span class="tag">XGBoost</span><span class="tag">Fairlearn</span><span class="tag">SHAP</span><span class="tag">Bootstrap CIs</span><span class="tag">Streamlit</span></div>
+  <div class="ctas">
+    <a class="btn primary" href="https://github.com/mariennedosso/mortgage-fairness-drift" target="_blank">Source code</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="k">Mortgage applications</div><div class="v">~240K</div></div>
+    <div class="stat"><div class="k">AUC, 2019 → 2025</div><div class="v">0.76 <span>→</span> 0.76</div></div>
+    <div class="stat"><div class="k">Fairness gap, 2019 → 2025</div><div class="v">16 <span>→</span> 24 pts</div></div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside class="toc">
+    <div class="lbl">On this page</div>
+    <a href="#overview">Overview</a>
+    <a href="#problem"><b>01</b>The problem</a>
+    <a href="#questions"><b>02</b>Research questions</a>
+    <a href="#data"><b>03</b>Data</a>
+    <a href="#methods"><b>04</b>Methods</a>
+    <a href="#results"><b>05</b>Results</a>
+    <a href="#conclusion"><b>06</b>Conclusion</a>
+    <a href="#built"><b>07</b>Built with</a>
+  </aside>
+  <article>
+    <div class="blk" id="overview">
+      <h2>Overview</h2>
+      <p>If a mortgage approval model is trained on 2019 data and then left unchanged, does it stay accurate and fair after the economy shifts? Between 2019 and 2023–2025, mortgage rates rose from about 3–4% to about 6–7%.</p>
+      <p>I trained a model on 2019 Minnesota applications, froze it, and tested it on each later year. Accuracy held, but the model became less fair, and an accuracy check alone would have missed it.</p>
+    </div>
+
+    <div class="blk" id="problem">
+      <div class="num">01</div><h2>The problem</h2>
+      <p>Lenders monitor models mostly for accuracy. But a model can keep its accuracy while treating groups of applicants differently, especially when the economy changes the kind of people who apply and the loans they ask for.</p>
+      <p>A one-time fairness check at launch assumes the model's behavior stays the same. This project tests that assumption.</p>
+    </div>
+
+    <div class="blk" id="questions">
+      <div class="num">02</div><h2>Research questions</h2>
+      <div class="q"><b>RQ1: Performance.</b> Does the frozen model's predictive performance (AUC) stay stable after the interest-rate shift?</div>
+      <div class="q"><b>RQ2: Fairness.</b> Does the equal opportunity gap across racial and ethnic groups change over time?</div>
+      <div class="q"><b>RQ3: Correction.</b> Does a bias correction applied in 2019 keep working in later years?</div>
+      <div class="q"><b>Extension.</b> Does retraining the correction on recent data restore fairness?</div>
+    </div>
+
+    <div class="blk" id="data">
+      <div class="num">03</div><h2>Data</h2>
+      <p>Public Home Mortgage Disclosure Act (HMDA) data for Minnesota home-purchase loans.</p>
+      <table>
+        <tr><th>Year</th><th>Role</th><th>Context</th></tr>
+        <tr><td>2019</td><td>Training (60,596 rows)</td><td>Low rates, about 3–4%</td></tr>
+        <tr><td>2023</td><td>Test</td><td>After the rate shift</td></tr>
+        <tr><td>2024</td><td>Test</td><td>About 6–7% rates</td></tr>
+        <tr><td>2025</td><td>Test</td><td>About 6–7% rates</td></tr>
+      </table>
+      <p><strong>Preparation:</strong> cleaned the HMDA files in Python (pandas), converted debt-to-income bands into numbers, and built race and ethnicity groups (White, Black, Hispanic, Asian) for the fairness audit. Race is never an input to the model or the app.</p>
+    </div>
+
+    <div class="blk" id="methods">
+      <div class="num">04</div><h2>Methods</h2>
+      <ul>
+        <li><strong>Models:</strong> trained logistic regression and XGBoost, and kept XGBoost (AUC 0.763). Then I froze it and tested it on each later year.</li>
+        <li><strong>Statistics:</strong> bootstrap 95% confidence intervals with 1,000 resamples. I only called a change real when the intervals didn't overlap.</li>
+        <li><strong>Fairness metric:</strong> the equal opportunity gap, which measures how differently the model treats applicants who were actually approved, across groups (Fairlearn).</li>
+        <li><strong>Bias correction:</strong> Fairlearn's ExponentiatedGradient. The first two attempts approved almost nobody or almost everybody, and I fixed that by balancing the error costs.</li>
+        <li><strong>Explainability:</strong> SHAP, to compare what drives decisions in 2019 and in 2024.</li>
+      </ul>
+    </div>
+
+    <div class="blk" id="results">
+      <div class="num">05</div><h2>Results</h2>
+      <figure>
+        <svg viewBox="0 0 640 260" width="100%" role="img" style="font-family:Inter,Arial,sans-serif">
+<line x1="70" x2="616" y1="220.0" y2="220.0" stroke="#e8dfd2"/>
+<text x="60" y="224.0" font-size="12" fill="#86776c" text-anchor="end">0.700</text>
+<line x1="70" x2="616" y1="171.0" y2="171.0" stroke="#e8dfd2"/>
+<text x="60" y="175.0" font-size="12" fill="#86776c" text-anchor="end">0.725</text>
+<line x1="70" x2="616" y1="122.0" y2="122.0" stroke="#e8dfd2"/>
+<text x="60" y="126.0" font-size="12" fill="#86776c" text-anchor="end">0.750</text>
+<line x1="70" x2="616" y1="73.0" y2="73.0" stroke="#e8dfd2"/>
+<text x="60" y="77.0" font-size="12" fill="#86776c" text-anchor="end">0.775</text>
+<line x1="70" x2="616" y1="24.0" y2="24.0" stroke="#e8dfd2"/>
+<text x="60" y="28.0" font-size="12" fill="#86776c" text-anchor="end">0.800</text>
+<text x="70.0" y="246" font-size="12" fill="#86776c" text-anchor="middle">2019</text>
+<text x="252.0" y="246" font-size="12" fill="#86776c" text-anchor="middle">2023</text>
+<text x="434.0" y="246" font-size="12" fill="#86776c" text-anchor="middle">2024</text>
+<text x="616.0" y="246" font-size="12" fill="#86776c" text-anchor="middle">2025</text>
+<text x="16" y="122.0" font-size="12" fill="#86776c" transform="rotate(-90 16 122.0)" text-anchor="middle">AUC</text>
+<polyline points="70.0,96.5 252.0,80.8 434.0,94.6 616.0,112.2" fill="none" stroke="#2b1f1a" stroke-width="2.5"/>
+<circle cx="70.0" cy="96.5" r="4.5" fill="#2b1f1a"/>
+<text x="70.0" y="86.5" font-size="12" fill="#2b1f1a" text-anchor="middle" font-weight="600">0.763</text>
+<circle cx="252.0" cy="80.8" r="4.5" fill="#2b1f1a"/>
+<text x="252.0" y="70.8" font-size="12" fill="#2b1f1a" text-anchor="middle" font-weight="600">0.771</text>
+<circle cx="434.0" cy="94.6" r="4.5" fill="#2b1f1a"/>
+<text x="434.0" y="84.6" font-size="12" fill="#2b1f1a" text-anchor="middle" font-weight="600">0.764</text>
+<circle cx="616.0" cy="112.2" r="4.5" fill="#2b1f1a"/>
+<text x="616.0" y="102.2" font-size="12" fill="#2b1f1a" text-anchor="middle" font-weight="600">0.755</text>
+<text x="624.0" y="116.2" font-size="12" fill="#2b1f1a"></text>
+</svg>
+        <figcaption><strong>RQ1:</strong> AUC of the frozen model stayed stable from 2019 to 2025. The confidence intervals overlap, so there's no real change.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 640 260" width="100%" role="img" style="font-family:Inter,Arial,sans-serif">
+<line x1="70" x2="616" y1="220.0" y2="220.0" stroke="#e8dfd2"/>
+<text x="60" y="224.0" font-size="12" fill="#86776c" text-anchor="end">0</text>
+<line x1="70" x2="616" y1="171.0" y2="171.0" stroke="#e8dfd2"/>
+<text x="60" y="175.0" font-size="12" fill="#86776c" text-anchor="end">8</text>
+<line x1="70" x2="616" y1="122.0" y2="122.0" stroke="#e8dfd2"/>
+<text x="60" y="126.0" font-size="12" fill="#86776c" text-anchor="end">16</text>
+<line x1="70" x2="616" y1="73.0" y2="73.0" stroke="#e8dfd2"/>
+<text x="60" y="77.0" font-size="12" fill="#86776c" text-anchor="end">24</text>
+<line x1="70" x2="616" y1="24.0" y2="24.0" stroke="#e8dfd2"/>
+<text x="60" y="28.0" font-size="12" fill="#86776c" text-anchor="end">32</text>
+<text x="70.0" y="246" font-size="12" fill="#86776c" text-anchor="middle">2019</text>
+<text x="252.0" y="246" font-size="12" fill="#86776c" text-anchor="middle">2023</text>
+<text x="434.0" y="246" font-size="12" fill="#86776c" text-anchor="middle">2024</text>
+<text x="616.0" y="246" font-size="12" fill="#86776c" text-anchor="middle">2025</text>
+<text x="16" y="122.0" font-size="12" fill="#86776c" transform="rotate(-90 16 122.0)" text-anchor="middle">Gap (points)</text>
+<polyline points="70.0,122.0 252.0,97.5 434.0,73.0 616.0,73.0" fill="none" stroke="#8c2f39" stroke-width="2.5"/>
+<circle cx="70.0" cy="122.0" r="4.5" fill="#8c2f39"/>
+<text x="70.0" y="112.0" font-size="12" fill="#8c2f39" text-anchor="middle" font-weight="600">16</text>
+<circle cx="252.0" cy="97.5" r="4.5" fill="#8c2f39"/>
+<text x="252.0" y="87.5" font-size="12" fill="#8c2f39" text-anchor="middle" font-weight="600">20</text>
+<circle cx="434.0" cy="73.0" r="4.5" fill="#8c2f39"/>
+<text x="434.0" y="63.0" font-size="12" fill="#8c2f39" text-anchor="middle" font-weight="600">24</text>
+<circle cx="616.0" cy="73.0" r="4.5" fill="#8c2f39"/>
+<text x="616.0" y="63.0" font-size="12" fill="#8c2f39" text-anchor="middle" font-weight="600">24</text>
+<text x="624.0" y="77.0" font-size="12" fill="#8c2f39"></text>
+</svg>
+        <figcaption><strong>RQ2:</strong> the equal opportunity gap grew from 16 points in 2019 to 24 points in 2024–2025, a 50% increase.</figcaption>
+      </figure>
+      <table>
+        <tr><th>Question</th><th>Finding</th></tr>
+        <tr><td>RQ3: Correction</td><td>Cut the 2019 gap from 16 to 7 points, at a small accuracy cost (AUC 0.763 → 0.725). With the model frozen, the gap came back to 13–18 points.</td></tr>
+        <tr><td>Extension</td><td>Retraining the correction on 2023 data brought the gap down to 6–7 points in 2024–2025, against 15–18 for the 2019 correction. AUC also rose slightly (0.738 vs. 0.728).</td></tr>
+        <tr><td>SHAP</td><td>Debt-to-income, loan amount and loan-to-value drive the model. In 2024, loan amount started pushing more applicants toward denial.</td></tr>
+      </table>
+      <figure>
+        <img class="full" src="images/mortgage-app-predict.png" alt="Predict tab: raw and bias-corrected approval scores">
+        <figcaption><strong>Predict tab:</strong> the same application can look "likely denied" to the raw model and "likely approved" to the bias-corrected one.</figcaption>
+      </figure>
+      <figure>
+        <img class="full" src="images/mortgage-app-health.png" alt="Model health tab with AUC, recall and 95% ranges">
+        <figcaption><strong>Model health tab:</strong> performance for each test year compared with 2019, with 95% bootstrap ranges.</figcaption>
+      </figure>
+    </div>
+
+    <div class="blk" id="conclusion">
+      <div class="num">06</div><h2>Conclusion</h2>
+      <div class="key"><p>The model stayed <em>accurate</em> after the shift but became <em>less fair</em>. A one-time fairness fix isn't enough: it needs to be checked and redone regularly.</p></div>
+      <p style="margin-top:18px">For lenders, this means fairness should be monitored like accuracy, on every new year of data, with a plan to retrain the correction when the gap grows.</p>
+    </div>
+
+    <div class="blk" id="built">
+      <div class="num">07</div><h2>Built with</h2>
+      <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Fairlearn</span><span class="tag">SHAP</span><span class="tag">Streamlit</span><span class="tag">Jupyter</span></div>
+    </div>
+  </article>
+</div>
+
+<footer><div class="wrap">
+  <span>© 2026 Marienne Dosso</span>
+  <span><a href="mailto:mariennedosso@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/marienne-dosso" target="_blank">LinkedIn</a> · <a href="https://github.com/mariennedosso" target="_blank">GitHub</a></span>
+</div></footer>
+</body>
+</html>

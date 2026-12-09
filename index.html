@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marienne Dosso | Data Scientist</title>
+<meta name="description" content="Marienne Dosso, data scientist. Machine learning for credit risk, fraud detection and fair lending.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fffdf9; --soft:#f3ece2; --line:#e8dfd2;
+  --ink:#2b1f1a; --text:#4a3d36; --muted:#86776c;
+  --accent:#8c2f39; --accent-soft:#f4e3e3; --ok:#2f7a4f;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+em.hl{font-style:italic;color:var(--accent)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.menu{display:flex;align-items:center;gap:28px;font-size:15px}
+.menu a{color:var(--text)}
+.menu a:hover,.menu a.active{color:var(--accent);text-decoration:none}
+.pill{background:var(--ink);color:#fff !important;padding:9px 18px;border-radius:999px;font-weight:500}
+.pill:hover{background:var(--accent)}
+
+/* buttons, tags */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:.2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);text-decoration:none}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--soft);text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,122,79,.15)}
+
+/* sections */
+section{padding:84px 0}
+.num{font-family:var(--serif);color:var(--accent);font-size:15px;margin-bottom:4px}
+h2{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+h3{font-family:var(--serif);font-weight:400;color:var(--ink)}
+
+/* placeholder image */
+.shot{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2b1f1a,#4a2a2e);color:#e9d9cf;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative;overflow:hidden}
+.shot::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.shot b{font-family:var(--serif);font-weight:400;font-size:20px;position:relative;z-index:1}
+.shot .big{font-family:var(--serif);font-size:40px;line-height:1.05;color:#fff;position:relative;z-index:1}
+.shot .big i{color:#e9a7ad;font-style:normal}
+.shot.pic{padding:0;background:#fff;border:1px solid var(--line)}
+.shot.pic::after{display:none}
+.shot.pic img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.shot.pic.fit img{object-fit:contain;padding:8px}
+figure img.full{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot small{font-size:12px;opacity:.7;position:relative;z-index:1}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  h2{font-size:32px}
+  .menu a.hide{display:none}
+  .menu{gap:16px}
+}
+
+.hero{padding:72px 0 64px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+.hello{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:var(--muted);margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:62px;line-height:1.06;color:var(--ink);letter-spacing:-.01em;margin-bottom:22px}
+.hero p.lead{font-size:18px;max-width:560px;margin-bottom:26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.photo-wrap{position:relative;display:flex;justify-content:center}
+.rings{position:absolute;width:118%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);top:50%;left:50%;transform:translate(-50%,-50%)}
+.rings.r2{width:96%;border-style:dashed;border-color:#d9c6b8}
+.photo{overflow:hidden;width:340px;max-width:100%;aspect-ratio:1;border-radius:50%;background:var(--soft);border:6px solid var(--card);box-shadow:0 20px 50px rgba(43,31,26,.12);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;position:relative}
+
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:56px}
+.about p{margin-bottom:16px;font-size:17px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:none}
+.facts .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.facts .v{color:var(--ink);font-weight:500}
+
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.edu-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.edu-card h3{font-size:23px;line-height:1.25;margin-bottom:6px}
+.edu-card .school{color:var(--accent);font-weight:500}
+.edu-card .meta{color:var(--muted);font-size:14px;margin-top:4px}
+.certs{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cert{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cert .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px}
+.cert h4{font-size:15.5px;color:var(--ink);font-weight:600}
+.cert p{font-size:14px;color:var(--muted)}
+
+.timeline{position:relative;margin-left:8px;border-left:1px solid var(--line)}
+.role{position:relative;padding:0 0 44px 36px}
+.role::before{content:"";position:absolute;left:-7px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.role .when{font-size:14px;color:var(--muted)}
+.role h3{font-size:25px;margin:2px 0}
+.role .org{color:var(--accent);font-weight:500;margin-bottom:10px}
+.role ul{list-style:none;max-width:780px}
+.role li{position:relative;padding-left:18px;margin-bottom:6px}
+.role li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1px;background:var(--muted)}
+.role .more{display:inline-block;margin-top:6px;font-size:14px;font-weight:500}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;transition:.25s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(43,31,26,.10);text-decoration:none}
+.pcard .in{padding:16px 10px 10px;display:flex;flex-direction:column;flex:1}
+.pcard .date{font-size:13px;color:var(--muted)}
+.pcard h3{font-size:22px;line-height:1.25;margin:4px 0}
+.pcard .tagline{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:15px;margin-bottom:14px}
+.pcard .tags{margin-top:auto}
+.all{margin-top:34px;text-align:center}
+
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.sk h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+
+.contact{background:var(--ink);color:#e9ddd3;border-radius:28px;padding:64px 48px;text-align:center}
+.contact h2{color:#fff}
+.contact p{color:#cbbcb1;max-width:560px;margin:0 auto 30px}
+.contact .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+.contact .btn.primary:hover{background:var(--accent-soft)}
+.contact .btn.ghost{color:#fff;border-color:#6b5a52}
+.contact .btn.ghost:hover{background:#3a2c26}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+@media (max-width:860px){
+  .hero .wrap,.about,.edu,.certs{grid-template-columns:1fr}
+  .hero h1{font-size:42px}
+  .photo{width:240px}
+  .feat,.skills{grid-template-columns:1fr}
+  .contact{padding:44px 24px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">M<span>.</span>D</a>
+  <div class="menu">
+    <a href="index.html" class="active hide">Home</a>
+    <a href="portfolio.html" class="">Portfolio</a>
+    <a href="Marienne_Dosso_Resume.pdf" target="_blank" class="hide">Resume</a>
+    <a href="index.html#contact" class="pill">Let's talk</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="hello">Hi, I'm Marienne Dosso</div>
+    <h1>I build machine learning models that stay <em class="hl">fair</em> when the world changes.</h1>
+    <p class="lead">I'm a data scientist and M.S. Data Science candidate at Minnesota State University, Mankato. I work on credit risk, fraud detection and fair lending: building models, checking that they hold up over time, and turning the results into tools people can use.</p>
+    <span class="badge"><span class="dot"></span>Open to data science internships · Summer 2027</span>
+    <div class="ctas">
+      <a class="btn primary" href="portfolio.html">See my work →</a>
+      <a class="btn ghost" href="Marienne_Dosso_Resume.pdf" target="_blank">Download resume</a>
+    </div>
+  </div>
+  <div class="photo-wrap">
+    <div class="rings"></div><div class="rings r2"></div>
+    <div class="photo"><img src="https://github.com/mariennedosso.png?size=460" alt="Marienne Dosso" style="width:100%;height:100%;object-fit:cover"></div>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <div class="num">01</div>
+  <h2>About me</h2>
+  <p class="sub">From computer science in Côte d'Ivoire to machine learning research in Minnesota.</p>
+  <div class="about">
+    <div>
+      <p>I like models that help people make better decisions, and I like checking whether they keep working once they're deployed. My current research asks whether a mortgage-approval model stays accurate <em>and</em> fair after interest rates jump. It stays accurate, but it becomes less fair, and an accuracy check alone would miss that.</p>
+      <p>Before my master's, I built a water consumption monitoring platform for SODECI, Côte d'Ivoire's national water company, and published the work. Since then I've co-led a loan default prediction team at BuildersLab, analyzed sales and ad data for Breaking Games, and helped build a real-time fraud detection platform.</p>
+      <p>I'm looking for <strong>data science, analytics and machine learning internships</strong>, especially in banking, fintech and financial services.</p>
+    </div>
+    <div class="facts">
+      <div><div class="k">Focus</div><div class="v">Credit risk · Fraud detection · Fair lending</div></div>
+      <div><div class="k">Languages</div><div class="v">French (native) · English (fluent)</div></div>
+      <div><div class="k">Based in</div><div class="v">Mankato, MN · Willing to relocate</div></div>
+      <div><div class="k">Currently</div><div class="v">Researching fairness drift in mortgage lending models</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="education" style="padding-top:20px"><div class="wrap">
+  <div class="num">02</div>
+  <h2>Education</h2>
+  <p class="sub">Degrees and certificates.</p>
+  <div class="edu">
+    <div class="edu-card">
+      <h3>Master of Science in Data Science</h3>
+      <div class="school">Minnesota State University, Mankato</div>
+      <div class="meta">Mankato, MN · Expected Jul 2027 · GPA 3.65</div>
+    </div>
+    <div class="edu-card">
+      <h3>Bachelor of Science in Computer Science</h3>
+      <div class="school">International University of Grand-Bassam</div>
+      <div class="meta">Grand-Bassam, Côte d'Ivoire · May 2025 · GPA 3.65</div>
+    </div>
+  </div>
+  <div class="certs">
+    <div class="cert"><div class="ic">✦</div><div><h4>Certificate of Completion, Data Scientist (Cohort 0)</h4><p>BuildersLab · Oct 2026</p></div></div>
+    <div class="cert"><div class="ic">✦</div><div><h4>SQL &amp; Database Architecture Externship</h4><p>Extern × Breaking Games · Sep 2026</p></div></div>
+  </div>
+</div></section>
+
+<section id="experience" style="padding-top:20px"><div class="wrap">
+  <div class="num">03</div>
+  <h2>Experience</h2>
+  <p class="sub">Roles where I turned data into decisions.</p>
+  <div class="timeline">
+    <div class="role">
+      <div class="when">Aug 2026 – Present · Mankato, MN</div>
+      <h3>Graduate Researcher, ML Fairness</h3>
+      <div class="org">Minnesota State University, Mankato</div>
+      <ul>
+        <li>Testing whether an ML mortgage-approval model stays accurate and fair after the 2019–2025 interest-rate shift, using about 240K Minnesota HMDA applications.</li>
+        <li>Showed that accuracy held (AUC 0.76) while the fairness gap grew 50%, and that retraining the bias correction restored fairness.</li>
+      </ul>
+      <a class="more" href="mortgage-research.html">Read the case study →</a>
+    </div>
+    <div class="role">
+      <div class="when">Jul 2026 – Sep 2026 · Remote</div>
+      <h3>Data Analyst</h3>
+      <div class="org">Breaking Games (through Extern)</div>
+      <ul>
+        <li>Analyzed 6 data sources covering $61K in revenue and $37K in ad spend with SQL, and designed a star schema linking traffic, checkouts and sales.</li>
+        <li>Corrected a reported 91% cart-abandonment rate to 51%, and found $12.9K of ad spend with zero tracked results.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div class="when">May 2026 – Sep 2026 · Remote</div>
+      <h3>Data Scientist &amp; Team Co-Lead</h3>
+      <div class="org">BuildersLab</div>
+      <ul>
+        <li>Co-led a 4-person team building a loan default model on 1.35M LendingClub loans.</li>
+        <li>Removed 44 leakage features and improved ROC-AUC from 0.66 to 0.73 across 7 tracked experiments.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div class="when">Jan 2025 – Mar 2025 · Côte d'Ivoire</div>
+      <h3>Data &amp; Web Development Intern</h3>
+      <div class="org">SODECI (National Water Company)</div>
+      <ul>
+        <li>Built a water consumption monitoring platform with forecasting and automated leak alerts in Python and Streamlit.</li>
+        <li>Published the work in the International Journal of Science, Engineering and Technology.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="work" style="padding-top:20px"><div class="wrap">
+  <div class="num">04</div>
+  <h2>Featured work</h2>
+  <p class="sub">Three projects that show how I work, from the data to the decision.</p>
+  <div class="feat">
+    <a class="pcard" href="mortgage-research.html">
+      <div class="shot pic"><img src="images/mortgage-app-predict.png" alt="Mortgage approval decision-support app"></div>
+      <div class="in"><div class="date">Aug 2026 – Present</div><h3>Fair Today, Fair Tomorrow?</h3><div class="tagline">Fairness drift in mortgage lending models</div>
+      <div class="tags"><span class="tag">Fairness</span><span class="tag">XGBoost</span><span class="tag">SHAP</span></div></div>
+    </a>
+    <a class="pcard" href="loan-default.html">
+      <div class="shot pic fit"><img src="images/loan-default-roc-pr.png" alt="ROC and precision-recall curves: LightGBM vs logistic regression"></div>
+      <div class="in"><div class="date">May 2026 – Sep 2026</div><h3>Loan Default Prediction</h3><div class="tagline">Credit risk on 1.35M loans</div>
+      <div class="tags"><span class="tag">Credit risk</span><span class="tag">LightGBM</span><span class="tag">CatBoost</span></div></div>
+    </a>
+    <a class="pcard" href="fraud-platform.html">
+      <div class="shot pic fit"><img src="images/fraud-architecture.png" alt="Fraud platform architecture"></div>
+      <div class="in"><div class="date">Aug 2026 – Present</div><h3>Real-Time Fraud Platform</h3><div class="tagline">Streaming fraud detection at scale</div>
+      <div class="tags"><span class="tag">Kafka</span><span class="tag">Spark MLlib</span><span class="tag">Cassandra</span></div></div>
+    </a>
+  </div>
+  <div class="all"><a class="btn ghost" href="portfolio.html">View all projects →</a></div>
+</div></section>
+
+<section id="skills" style="padding-top:20px"><div class="wrap">
+  <div class="num">05</div>
+  <h2>Skills</h2>
+  <p class="sub">Tools I've used in the work above.</p>
+  <div class="skills">
+    <div class="sk"><h4>Languages</h4><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div></div>
+    <div class="sk"><h4>Machine learning</h4><div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">CatBoost</span><span class="tag">Spark MLlib</span><span class="tag">tidymodels</span><span class="tag">glmnet</span></div></div>
+    <div class="sk"><h4>Responsible ML</h4><div class="tags"><span class="tag">Fairlearn</span><span class="tag">SHAP</span><span class="tag">Bootstrap CIs</span><span class="tag">Leakage prevention</span></div></div>
+    <div class="sk"><h4>Data &amp; databases</h4><div class="tags"><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">tidyverse</span><span class="tag">SQLite</span><span class="tag">MySQL</span><span class="tag">SQLAlchemy</span></div></div>
+    <div class="sk"><h4>Big data</h4><div class="tags"><span class="tag">Apache Kafka</span><span class="tag">Hadoop HDFS</span><span class="tag">Apache Spark</span><span class="tag">Cassandra</span><span class="tag">Docker</span></div></div>
+    <div class="sk"><h4>Visualization &amp; apps</h4><div class="tags"><span class="tag">Streamlit</span><span class="tag">Matplotlib</span><span class="tag">seaborn</span><span class="tag">ggplot2</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:20px"><div class="wrap">
+  <div class="contact">
+    <div class="num" style="color:#e3a9ae">06</div>
+    <h2>Let's talk</h2>
+    <p>I'm open to data science, analytics and machine learning internships for Summer 2027. The fastest way to reach me is by email.</p>
+    <div class="row">
+      <a class="btn primary" href="mailto:mariennedosso@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/marienne-dosso" target="_blank">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/mariennedosso" target="_blank">GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Marienne Dosso</span>
+  <span><a href="mailto:mariennedosso@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/marienne-dosso" target="_blank">LinkedIn</a> · <a href="https://github.com/mariennedosso" target="_blank">GitHub</a></span>
+</div></footer>
+</body>
+</html>

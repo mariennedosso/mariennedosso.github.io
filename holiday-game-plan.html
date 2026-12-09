@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Game Plan | Marienne Dosso</title>
+<meta name="description" content="Case study: SQL analytics and Q4 strategy for a board game publisher.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fffdf9; --soft:#f3ece2; --line:#e8dfd2;
+  --ink:#2b1f1a; --text:#4a3d36; --muted:#86776c;
+  --accent:#8c2f39; --accent-soft:#f4e3e3; --ok:#2f7a4f;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+em.hl{font-style:italic;color:var(--accent)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.menu{display:flex;align-items:center;gap:28px;font-size:15px}
+.menu a{color:var(--text)}
+.menu a:hover,.menu a.active{color:var(--accent);text-decoration:none}
+.pill{background:var(--ink);color:#fff !important;padding:9px 18px;border-radius:999px;font-weight:500}
+.pill:hover{background:var(--accent)}
+
+/* buttons, tags */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:.2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);text-decoration:none}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--soft);text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,122,79,.15)}
+
+/* sections */
+section{padding:84px 0}
+.num{font-family:var(--serif);color:var(--accent);font-size:15px;margin-bottom:4px}
+h2{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+h3{font-family:var(--serif);font-weight:400;color:var(--ink)}
+
+/* placeholder image */
+.shot{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2b1f1a,#4a2a2e);color:#e9d9cf;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative;overflow:hidden}
+.shot::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.shot b{font-family:var(--serif);font-weight:400;font-size:20px;position:relative;z-index:1}
+.shot .big{font-family:var(--serif);font-size:40px;line-height:1.05;color:#fff;position:relative;z-index:1}
+.shot .big i{color:#e9a7ad;font-style:normal}
+.shot.pic{padding:0;background:#fff;border:1px solid var(--line)}
+.shot.pic::after{display:none}
+.shot.pic img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.shot.pic.fit img{object-fit:contain;padding:8px}
+figure img.full{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot small{font-size:12px;opacity:.7;position:relative;z-index:1}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  h2{font-size:32px}
+  .menu a.hide{display:none}
+  .menu{gap:16px}
+}
+
+.head{padding:56px 0 34px}
+.back{font-size:14px;font-weight:500}
+.head .date{color:var(--muted);font-size:14px;margin-top:22px}
+.head h1{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1.05;color:var(--ink);margin:6px 0 10px}
+.head .tagline{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--accent);margin-bottom:20px}
+.head .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0 36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .v{font-family:var(--serif);font-size:38px;color:var(--ink);line-height:1.15}
+.stat .v span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:200px 1fr;gap:56px;padding-bottom:90px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.toc a{display:block;padding:5px 0;color:var(--text)}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc a b{color:var(--accent);font-weight:500;margin-right:6px}
+article{max-width:740px}
+article .blk{margin-bottom:56px;scroll-margin-top:96px}
+article .num{margin-bottom:0}
+article h2{font-size:32px;margin-bottom:14px}
+article p{margin-bottom:14px;font-size:17px}
+article ul{margin:0 0 14px 20px}
+article li{margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.q b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums}
+figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:10px 0 20px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.key{background:var(--ink);color:#f1e6dc;border-radius:18px;padding:28px 30px}
+.key p{color:#f1e6dc;margin:0;font-family:var(--serif);font-size:21px;line-height:1.45}
+.key em{color:#f0b7bc}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .stats{grid-template-columns:1fr}
+  .head h1{font-size:40px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">M<span>.</span>D</a>
+  <div class="menu">
+    <a href="index.html" class=" hide">Home</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="Marienne_Dosso_Resume.pdf" target="_blank" class="hide">Resume</a>
+    <a href="index.html#contact" class="pill">Let's talk</a>
+  </div>
+</div></nav>
+
+<div class="wrap head">
+  <a class="back" href="portfolio.html">← Back to portfolio</a>
+  <div class="date">Jul 2026 – Sep 2026 · Breaking Games, through Extern · Data Analyst</div>
+  <h1>The Holiday Game Plan</h1>
+  <div class="tagline">SQL analytics and a Q4 strategy for a board game publisher</div>
+  <div class="tags"><span class="tag">SQL (SQLite)</span><span class="tag">Window functions</span><span class="tag">Star schema</span><span class="tag">KPI dashboard</span><span class="tag">Marketing analytics</span></div>
+  <div class="ctas"></div>
+</div>
+<div class="wrap"><div class="stats"><div class="stat"><div class="k">Revenue analyzed</div><div class="v">$61K</div></div><div class="stat"><div class="k">Cart abandonment</div><div class="v">91% <span>→</span> 51%</div></div><div class="stat"><div class="k">Ad spend with zero results</div><div class="v">$12.9K</div></div></div></div>
+<div class="wrap layout">
+  <aside class="toc"><div class="lbl">On this page</div><a href="#overview">Overview</a><a href="#data"><b>01</b>Data</a><a href="#schema"><b>02</b>Star schema</a><a href="#abandon"><b>03</b>Real abandonment</a><a href="#money"><b>04</b>Following the money</a><a href="#products"><b>05</b>What sells</a><a href="#recs"><b>06</b>Recommendations</a><a href="#next"><b>07</b>What I'd need next</a></aside>
+  <article><div class="blk" id="overview"><h2>Overview</h2><p>Breaking Games, a board game publisher, needed a plan for the holiday season. Working from six raw data exports, I built a small SQL database, checked the numbers the team was relying on, and delivered a Q4 strategy with a KPI dashboard.</p><p>The headline: the store's problems were <em>smaller and more concentrated</em> than they looked, so a few targeted moves could make the biggest difference.</p></div><div class="blk" id="data"><div class=num>01</div><h2>Data</h2><table><tr><th>Source</th><th>What it contains</th></tr><tr><td>Shopify sales</td><td>Units, revenue, discounts and returns per product</td></tr><tr><td>Shopify orders</td><td>Completed order line items</td></tr><tr><td>Shopify checkouts</td><td>Cart sessions, mostly abandoned</td></tr><tr><td>Referrals</td><td>Traffic and conversions by source and landing page</td></tr><tr><td>Meta campaigns &amp; ad sets</td><td>Ad spend, results and cost per result</td></tr></table></div><div class="blk" id="schema"><div class=num>02</div><h2>Star schema</h2><p>I designed a <strong>star schema</strong> with a product dimension table, so product names and categories are stored once, while sales, traffic and checkouts sit in fact tables linked by product ID. This made it possible to follow each product from traffic to checkout to sale.</p><p>One finding from connecting the data: <strong>58 products had sales with no traceable traffic source</strong>, including 8 of the top 10 best-sellers. That pointed to a tracking gap, not missing demand.</p></div><div class="blk" id="abandon"><div class=num>03</div><h2>The real abandonment rate</h2><p>The team believed <strong>91%</strong> of carts were abandoned. That number compared carts from 2016–2025 with orders from a single month, and it counted bot traffic as customers.</p><ul><li><strong>Aligned the time windows</strong> to the same month.</li><li><strong>Built a rule-based bot filter:</strong> 25+ carts stopped at exactly 6 units of one product, a sign of a script, and cart activity spiked at 3–4am. 28 suspicious carts were flagged.</li><li><strong>Checked sensitivity:</strong> changing the cut-off moved the rate only from 50.8% to 51.6%.</li></ul><div class='key'><p>The real abandonment rate was <em>about 51%</em>, not 91%. Budgets sized on the wrong number would chase a problem nearly twice as large as it is.</p></div></div><div class="blk" id="money"><div class=num>04</div><h2>Following the money</h2><figure><svg viewBox="0 0 640 250" width="100%" role="img" style="font-family:Inter,Arial,sans-serif">
+<text x="198" y="27" font-size="13" fill="#4a3d36" text-anchor="end">Search</text>
+<rect x="210" y="12" width="288.0" height="22" rx="4" fill="#4a3d36"/>
+<text x="506.0" y="28" font-size="13" font-weight="600" fill="#4a3d36">0.48%</text>
+<text x="198" y="67" font-size="13" fill="#4a3d36" text-anchor="end">Email &amp; owned</text>
+<rect x="210" y="52" width="288.0" height="22" rx="4" fill="#4a3d36"/>
+<text x="506.0" y="68" font-size="13" font-weight="600" fill="#4a3d36">0.48%</text>
+<text x="198" y="107" font-size="13" fill="#4a3d36" text-anchor="end">Hobby community</text>
+<rect x="210" y="92" width="228.0" height="22" rx="4" fill="#8c2f39"/>
+<text x="446.0" y="108" font-size="13" font-weight="600" fill="#8c2f39">0.38% · $0 spend</text>
+<text x="198" y="147" font-size="13" fill="#4a3d36" text-anchor="end">Direct</text>
+<rect x="210" y="132" width="138.0" height="22" rx="4" fill="#86776c"/>
+<text x="356.0" y="148" font-size="13" font-weight="600" fill="#86776c">0.23%</text>
+<text x="198" y="187" font-size="13" fill="#4a3d36" text-anchor="end">Display ads</text>
+<rect x="210" y="172" width="102.0" height="22" rx="4" fill="#86776c"/>
+<text x="320.0" y="188" font-size="13" font-weight="600" fill="#86776c">0.17%</text>
+<text x="198" y="227" font-size="13" fill="#4a3d36" text-anchor="end">Paid social (Meta)</text>
+<rect x="210" y="212" width="78.0" height="22" rx="4" fill="#c9bcb0"/>
+<text x="296.0" y="228" font-size="13" font-weight="600" fill="#c9bcb0">0.13% · $37.2K spend</text>
+</svg><figcaption>Checkout conversion rate by traffic channel. Paid social received all $37.2K of tracked ad spend but converted the worst.</figcaption></figure><p><strong>$12,917 (35% of Meta spend)</strong> went to one campaign with <strong>zero tracked results</strong>. Meanwhile, hobby-community traffic converted nearly <strong>3x better</strong> than paid social, with no ad spend behind it.</p></div><div class="blk" id="products"><div class=num>05</div><h2>What sells</h2><p>Revenue is highly concentrated: the <strong>top 10 products drive about 75%</strong> of the $61K, and the top three Dwellings of Eldervale products alone earn about half. International customers pay shipping equal to <strong>72% of their subtotal</strong>, more than 3x the US rate, a likely cause of abandoned checkouts abroad.</p><p>I also tracked five KPIs for the team: revenue, units sold, Meta spend, the real abandonment rate, and cost per checkout from Facebook (<strong>$395.75</strong>).</p></div><div class="blk" id="recs"><div class=num>06</div><h2>Recommendations</h2><div class='q'><b>1. Protect the core catalog.</b> Reorder the top Dwellings of Eldervale products, We're Doomed! and MIXTAPE with confidence. They earn over half of revenue.</div><div class='q'><b>2. Fix wasted ad spend.</b> Pause the $12.9K campaign with no tracked results and move the budget to a hobby-community sponsorship. No new budget needed.</div><div class='q'><b>3. Recover real carts.</b> Send abandoned-cart emails and add bot defenses at checkout.</div></div><div class="blk" id="next"><div class=num>07</div><h2>What I'd need next</h2><ul><li><strong>A shared customer ID</strong> linking checkouts to orders, to measure repeat purchases and true cost per sale.</li><li><strong>A clean product-ID join</strong> between carts and orders, instead of matching product names.</li><li><strong>An A/B test</strong> on showing shipping costs earlier, to prove the fix works.</li></ul></div></article>
+</div>
+<footer><div class="wrap">
+  <span>© 2026 Marienne Dosso</span>
+  <span><a href="mailto:mariennedosso@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/marienne-dosso" target="_blank">LinkedIn</a> · <a href="https://github.com/mariennedosso" target="_blank">GitHub</a></span>
+</div></footer>
+</body>
+</html>

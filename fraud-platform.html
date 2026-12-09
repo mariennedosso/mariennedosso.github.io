@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real-Time Fraud Platform | Marienne Dosso</title>
+<meta name="description" content="Case study: real-time e-commerce fraud detection with Kafka, Spark MLlib and decision thresholds.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fffdf9; --soft:#f3ece2; --line:#e8dfd2;
+  --ink:#2b1f1a; --text:#4a3d36; --muted:#86776c;
+  --accent:#8c2f39; --accent-soft:#f4e3e3; --ok:#2f7a4f;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+em.hl{font-style:italic;color:var(--accent)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.menu{display:flex;align-items:center;gap:28px;font-size:15px}
+.menu a{color:var(--text)}
+.menu a:hover,.menu a.active{color:var(--accent);text-decoration:none}
+.pill{background:var(--ink);color:#fff !important;padding:9px 18px;border-radius:999px;font-weight:500}
+.pill:hover{background:var(--accent)}
+
+/* buttons, tags */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:.2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);text-decoration:none}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--soft);text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,122,79,.15)}
+
+/* sections */
+section{padding:84px 0}
+.num{font-family:var(--serif);color:var(--accent);font-size:15px;margin-bottom:4px}
+h2{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+h3{font-family:var(--serif);font-weight:400;color:var(--ink)}
+
+/* placeholder image */
+.shot{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2b1f1a,#4a2a2e);color:#e9d9cf;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative;overflow:hidden}
+.shot::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.shot b{font-family:var(--serif);font-weight:400;font-size:20px;position:relative;z-index:1}
+.shot .big{font-family:var(--serif);font-size:40px;line-height:1.05;color:#fff;position:relative;z-index:1}
+.shot .big i{color:#e9a7ad;font-style:normal}
+.shot.pic{padding:0;background:#fff;border:1px solid var(--line)}
+.shot.pic::after{display:none}
+.shot.pic img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.shot.pic.fit img{object-fit:contain;padding:8px}
+figure img.full{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot small{font-size:12px;opacity:.7;position:relative;z-index:1}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  h2{font-size:32px}
+  .menu a.hide{display:none}
+  .menu{gap:16px}
+}
+
+.head{padding:56px 0 34px}
+.back{font-size:14px;font-weight:500}
+.head .date{color:var(--muted);font-size:14px;margin-top:22px}
+.head h1{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1.05;color:var(--ink);margin:6px 0 10px}
+.head .tagline{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--accent);margin-bottom:20px}
+.head .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0 36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .v{font-family:var(--serif);font-size:38px;color:var(--ink);line-height:1.15}
+.stat .v span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:200px 1fr;gap:56px;padding-bottom:90px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.toc a{display:block;padding:5px 0;color:var(--text)}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc a b{color:var(--accent);font-weight:500;margin-right:6px}
+article{max-width:740px}
+article .blk{margin-bottom:56px;scroll-margin-top:96px}
+article .num{margin-bottom:0}
+article h2{font-size:32px;margin-bottom:14px}
+article p{margin-bottom:14px;font-size:17px}
+article ul{margin:0 0 14px 20px}
+article li{margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.q b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums}
+figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:10px 0 20px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.key{background:var(--ink);color:#f1e6dc;border-radius:18px;padding:28px 30px}
+.key p{color:#f1e6dc;margin:0;font-family:var(--serif);font-size:21px;line-height:1.45}
+.key em{color:#f0b7bc}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .stats{grid-template-columns:1fr}
+  .head h1{font-size:40px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">M<span>.</span>D</a>
+  <div class="menu">
+    <a href="index.html" class=" hide">Home</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="Marienne_Dosso_Resume.pdf" target="_blank" class="hide">Resume</a>
+    <a href="index.html#contact" class="pill">Let's talk</a>
+  </div>
+</div></nav>
+
+<div class="wrap head">
+  <a class="back" href="portfolio.html">← Back to portfolio</a>
+  <div class="date">Aug 2026 – Present · 4-person team · My part: reproducing and improving the fraud model</div>
+  <h1>Real-Time E-Commerce Fraud Platform</h1>
+  <div class="tagline">Scoring every transaction as Approve, Review or Block, as it happens</div>
+  <div class="tags"><span class="tag">Fraud detection</span><span class="tag">Spark MLlib</span><span class="tag">Gradient-boosted trees</span><span class="tag">Kafka</span><span class="tag">Hadoop HDFS</span><span class="tag">Cassandra</span><span class="tag">Docker</span></div>
+  <div class="ctas">
+    <a class="btn primary" href="https://github.com/abdull254/AfriMarket" target="_blank">Source code</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="k">Transactions</div><div class="v">30K</div></div>
+    <div class="stat"><div class="k">Test PR-AUC, my version</div><div class="v">0.342 <span>→</span> 0.371</div></div>
+    <div class="stat"><div class="k">Features</div><div class="v">25 <span>→</span> 42</div></div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside class="toc">
+    <div class="lbl">On this page</div>
+    <a href="#overview">Overview</a>
+    <a href="#problem"><b>01</b>The problem</a>
+    <a href="#architecture"><b>02</b>Architecture</a>
+    <a href="#data"><b>03</b>Data</a>
+    <a href="#methods"><b>04</b>The team’s model</a>
+    <a href="#improve"><b>05</b>My improvements</a>
+    <a href="#results"><b>06</b>Results</a>
+    <a href="#complaints"><b>07</b>Complaints</a>
+    <a href="#lessons"><b>08</b>Lessons</a>
+  </aside>
+  <article>
+    <div class="blk" id="overview">
+      <h2>Overview</h2>
+      <p>An online marketplace needs to decide, in real time, whether to ship an order, send it to a fraud analyst, or decline it. Our team built a containerized big data platform that streams transactions and customer complaints, scores each transaction between 0 and 1, and turns the score into a decision.</p>
+      <p>A teammate built the first version of the fraud model. I reproduced it, explored the data, and engineered new features that raised the selected model’s test PR-AUC from 0.342 to 0.371.</p>
+    </div>
+
+    <div class="blk" id="problem">
+      <div class="num">01</div><h2>The problem</h2>
+      <p>Fraud is rare, about 3.4% of transactions here. A model that says "legitimate" every time is 96.6% accurate and catches nothing, so accuracy is useless. And every decision has a cost: missed fraud loses money, and flagging a real customer costs an analyst's time and the customer's patience.</p>
+    </div>
+
+    <div class="blk" id="architecture">
+      <div class="num">02</div><h2>Architecture</h2>
+      <figure>
+        <a href="images/fraud-architecture.png" target="_blank"><img class="full" src="images/fraud-architecture.png" alt="Platform architecture diagram"></a>
+        <figcaption>Click to open the full-size diagram. Transactions and complaints flow through Kafka. Spark processes them and scores transactions with the MLlib model. Scores go to MySQL, complaints to Cassandra, and history to Hadoop HDFS for retraining.</figcaption>
+      </figure>
+      <table>
+        <tr><th>Layer</th><th>Tool</th><th>Role</th></tr>
+        <tr><td>Ingestion</td><td>Apache Kafka, Python producers (Docker)</td><td>Streams transactions and complaints</td></tr>
+        <tr><td>Storage</td><td>Hadoop HDFS</td><td>Keeps history for retraining</td></tr>
+        <tr><td>Processing &amp; scoring</td><td>Apache Spark, Spark MLlib</td><td>Builds features and scores each transaction</td></tr>
+        <tr><td>Serving</td><td>MySQL, Apache Cassandra</td><td>Stores scores and complaints for investigation</td></tr>
+        <tr><td>Monitoring</td><td>Streamlit dashboard</td><td>Lets analysts review flagged orders</td></tr>
+      </table>
+    </div>
+
+    <div class="blk" id="data">
+      <div class="num">03</div><h2>Data</h2>
+      <ul>
+        <li><strong>30,000 transactions</strong> sampled from the public IEEE-CIS Fraud Detection dataset, with 434 features and a 3.4% fraud rate.</li>
+        <li><strong>1,200 customer complaints,</strong> each linked to a transaction. The complaint text is synthetic, built from template sentences.</li>
+        <li><strong>A three-way time split:</strong> the oldest 70% for training, the next 15% (about 41 days) for validation, and the newest 15% (about 31 days) for the final test. Nothing was tuned on the test set.</li>
+      </ul>
+    </div>
+
+    <div class="blk" id="methods">
+      <div class="num">04</div><h2>The team’s model</h2>
+      <ul>
+        <li><strong>Customer features without leakage:</strong> purchases in the last hour and day, time since the card's last purchase, and the amount compared with the card's average. Each feature only uses that customer's <em>earlier</em> purchases.</li>
+        <li><strong>Three models in Spark MLlib:</strong> logistic regression as the baseline, gradient-boosted trees (GBT), and GBT without the raw card and address ID columns. All were weighted for the rare fraud class.</li>
+        <li><strong>Selection on PR-AUC,</strong> the right metric when the positive class is rare, using validation data only.</li>
+        <li><strong>Thresholds chosen in dollars:</strong> for each cut-off, fraud dollars caught minus an assumed $15 per false alarm. Review takes the cut-off with the highest net savings; Block takes the lowest cut-off where most flagged orders are fraud.</li>
+        <li><strong>Cost check:</strong> repeated at $5, $15 and $30 per false alarm, because the $15 figure is an assumption.</li>
+      </ul>
+    </div>
+
+    <div class="blk" id="improve">
+      <div class="num">05</div><h2>My improvements</h2>
+      <p>I reviewed and reproduced the team’s original model, then looked for signal it was missing.</p>
+      <ul>
+        <li><strong>Exploratory analysis</strong> of the transactions to see where fraud concentrates and which columns the model ignored.</li>
+        <li><strong>Feature engineering, from 25 to 42 features:</strong> missing-value indicators (in this data, a missing field can itself signal fraud), extra M and C columns, and a flag for whether the purchaser’s and recipient’s email domains match.</li>
+        <li><strong>Random forest</strong> added to the model comparison, next to logistic regression and gradient-boosted trees.</li>
+      </ul>
+      <table>
+        <tr><th>Version</th><th>Features</th><th>Test PR-AUC (selected model)</th></tr>
+        <tr><td>Original model</td><td class="n">25</td><td class="n">0.342</td></tr>
+        <tr><td><strong>With my features and model comparison</strong></td><td class="n"><strong>42</strong></td><td class="n"><strong>0.371</strong></td></tr>
+      </table>
+      <p>The team approved the improved model. The final deployed system kept the original version.</p>
+    </div>
+
+    <div class="blk" id="results">
+      <div class="num">06</div><h2>Results</h2>
+      <figure>
+        <svg viewBox="0 0 640 270" width="100%" role="img" style="font-family:Inter,Arial,sans-serif">
+<line x1="70" x2="616" y1="224.0" y2="224.0" stroke="#e8dfd2"/>
+<text x="60" y="228.0" font-size="12" fill="#86776c" text-anchor="end">0.00</text>
+<line x1="70" x2="616" y1="174.0" y2="174.0" stroke="#e8dfd2"/>
+<text x="60" y="178.0" font-size="12" fill="#86776c" text-anchor="end">0.10</text>
+<line x1="70" x2="616" y1="124.0" y2="124.0" stroke="#e8dfd2"/>
+<text x="60" y="128.0" font-size="12" fill="#86776c" text-anchor="end">0.20</text>
+<line x1="70" x2="616" y1="74.0" y2="74.0" stroke="#e8dfd2"/>
+<text x="60" y="78.0" font-size="12" fill="#86776c" text-anchor="end">0.30</text>
+<line x1="70" x2="616" y1="24.0" y2="24.0" stroke="#e8dfd2"/>
+<text x="60" y="28.0" font-size="12" fill="#86776c" text-anchor="end">0.40</text>
+<text x="16" y="124.0" font-size="12" fill="#86776c" transform="rotate(-90 16 124.0)" text-anchor="middle">Test PR-AUC</text>
+<rect x="100.7" y="207.0" width="75.1" height="17.0" rx="4" fill="#c9bcb0"/>
+<text x="138.2" y="199.0" font-size="13" font-weight="600" fill="#c9bcb0" text-anchor="middle">0.034</text>
+<text x="138.2" y="250" font-size="12" fill="#4a3d36" text-anchor="middle">Random guess</text>
+<rect x="237.2" y="172.0" width="75.1" height="52.0" rx="4" fill="#86776c"/>
+<text x="274.8" y="164.0" font-size="13" font-weight="600" fill="#86776c" text-anchor="middle">0.104</text>
+<text x="274.8" y="250" font-size="12" fill="#4a3d36" text-anchor="middle">Logistic regression</text>
+<rect x="373.7" y="65.5" width="75.1" height="158.5" rx="4" fill="#4a3d36"/>
+<text x="411.2" y="57.5" font-size="13" font-weight="600" fill="#4a3d36" text-anchor="middle">0.317</text>
+<text x="411.2" y="250" font-size="12" fill="#4a3d36" text-anchor="middle">GBT</text>
+<rect x="510.2" y="44.0" width="75.1" height="180.0" rx="4" fill="#8c2f39"/>
+<text x="547.8" y="36.0" font-size="13" font-weight="600" fill="#8c2f39" text-anchor="middle">0.360</text>
+<text x="547.8" y="250" font-size="12" fill="#4a3d36" text-anchor="middle">GBT without IDs</text>
+</svg>
+        <figcaption>The final system’s test PR-AUC by model (team run). GBT without IDs was selected and scored about 10x a random guess.</figcaption>
+      </figure>
+      <table>
+        <tr><th>Decision tier</th><th>Cut-off</th><th>Result on the test period</th></tr>
+        <tr><td>Approve</td><td>Below 0.60</td><td>Order ships as normal</td></tr>
+        <tr><td>Review</td><td>0.60 – 0.95</td><td>Flagged 31.7% of fraud dollars, with 302 legitimate orders sent to analysts</td></tr>
+        <tr><td>Block</td><td>0.95 and above</td><td>78% precision, with only 4 legitimate orders blocked</td></tr>
+      </table>
+      <p><strong>Top drivers:</strong> the purchaser's email domain, transaction amount, the recipient's email domain, time-delta features, and the customer's number of previous purchases.</p>
+      
+    </div>
+
+    <div class="blk" id="complaints">
+      <div class="num">07</div><h2>Complaint signals</h2>
+      <p>Complaints tagged high-risk (unauthorized charge, suspicious seller) pointed to real fraud <strong>19.2%</strong> of the time, against 1.4% for ordinary service complaints and 3.5% overall. These complaints escalate transactions to the analyst review queue.</p>
+    </div>
+
+    <div class="blk" id="lessons">
+      <div class="num">08</div><h2>Lessons</h2>
+      <div class="key"><p>Fraud patterns <em>shift over time</em>. Thresholds that look great on validation lose value on the next month, so the model must be judged on data it has never seen, in dollars, not accuracy.</p></div>
+      <ul style="margin-top:18px">
+        <li><strong>Raw IDs memorize customers.</strong> The model without card and address IDs held up better on the newest data.</li>
+        <li><strong>The business case depends on review cost.</strong> If a manual review costs about $30 instead of $15, the model only pays off with a stricter cut-off.</li>
+        <li><strong>More data would help.</strong> With 30K rows sampled from 590K, few customers repeat, so the "last hour" features rarely fire.</li>
+      </ul>
+    </div>
+  </article>
+</div>
+
+<footer><div class="wrap">
+  <span>© 2026 Marienne Dosso</span>
+  <span><a href="mailto:mariennedosso@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/marienne-dosso" target="_blank">LinkedIn</a> · <a href="https://github.com/mariennedosso" target="_blank">GitHub</a></span>
+</div></footer>
+</body>
+</html>

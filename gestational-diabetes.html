@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestational Diabetes Risk Prediction | Marienne Dosso</title>
+<meta name="description" content="Project: classification pipeline in R predicting gestational diabetes risk.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fffdf9; --soft:#f3ece2; --line:#e8dfd2;
+  --ink:#2b1f1a; --text:#4a3d36; --muted:#86776c;
+  --accent:#8c2f39; --accent-soft:#f4e3e3; --ok:#2f7a4f;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+em.hl{font-style:italic;color:var(--accent)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.menu{display:flex;align-items:center;gap:28px;font-size:15px}
+.menu a{color:var(--text)}
+.menu a:hover,.menu a.active{color:var(--accent);text-decoration:none}
+.pill{background:var(--ink);color:#fff !important;padding:9px 18px;border-radius:999px;font-weight:500}
+.pill:hover{background:var(--accent)}
+
+/* buttons, tags */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:.2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);text-decoration:none}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--soft);text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,122,79,.15)}
+
+/* sections */
+section{padding:84px 0}
+.num{font-family:var(--serif);color:var(--accent);font-size:15px;margin-bottom:4px}
+h2{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+h3{font-family:var(--serif);font-weight:400;color:var(--ink)}
+
+/* placeholder image */
+.shot{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2b1f1a,#4a2a2e);color:#e9d9cf;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative;overflow:hidden}
+.shot::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.shot b{font-family:var(--serif);font-weight:400;font-size:20px;position:relative;z-index:1}
+.shot .big{font-family:var(--serif);font-size:40px;line-height:1.05;color:#fff;position:relative;z-index:1}
+.shot .big i{color:#e9a7ad;font-style:normal}
+.shot.pic{padding:0;background:#fff;border:1px solid var(--line)}
+.shot.pic::after{display:none}
+.shot.pic img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.shot.pic.fit img{object-fit:contain;padding:8px}
+figure img.full{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot small{font-size:12px;opacity:.7;position:relative;z-index:1}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  h2{font-size:32px}
+  .menu a.hide{display:none}
+  .menu{gap:16px}
+}
+
+.head{padding:56px 0 34px}
+.back{font-size:14px;font-weight:500}
+.head .date{color:var(--muted);font-size:14px;margin-top:22px}
+.head h1{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1.05;color:var(--ink);margin:6px 0 10px}
+.head .tagline{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--accent);margin-bottom:20px}
+.head .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0 36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .v{font-family:var(--serif);font-size:38px;color:var(--ink);line-height:1.15}
+.stat .v span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:200px 1fr;gap:56px;padding-bottom:90px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.toc a{display:block;padding:5px 0;color:var(--text)}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc a b{color:var(--accent);font-weight:500;margin-right:6px}
+article{max-width:740px}
+article .blk{margin-bottom:56px;scroll-margin-top:96px}
+article .num{margin-bottom:0}
+article h2{font-size:32px;margin-bottom:14px}
+article p{margin-bottom:14px;font-size:17px}
+article ul{margin:0 0 14px 20px}
+article li{margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.q b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums}
+figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:10px 0 20px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.key{background:var(--ink);color:#f1e6dc;border-radius:18px;padding:28px 30px}
+.key p{color:#f1e6dc;margin:0;font-family:var(--serif);font-size:21px;line-height:1.45}
+.key em{color:#f0b7bc}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .stats{grid-template-columns:1fr}
+  .head h1{font-size:40px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">M<span>.</span>D</a>
+  <div class="menu">
+    <a href="index.html" class=" hide">Home</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="Marienne_Dosso_Resume.pdf" target="_blank" class="hide">Resume</a>
+    <a href="index.html#contact" class="pill">Let's talk</a>
+  </div>
+</div></nav>
+
+<div class="wrap head">
+  <a class="back" href="portfolio.html">← Back to portfolio</a>
+  <div class="date">Jul 2026 – Present · Independent project · In progress</div>
+  <h1>Gestational Diabetes Risk Prediction</h1>
+  <div class="tagline">A careful classification pipeline in R, and a result I didn't trust</div>
+  <div class="tags"><span class="tag">R</span><span class="tag">Logistic regression</span><span class="tag">Random forest</span><span class="tag">tidymodels</span><span class="tag">glmnet</span><span class="tag">mice</span></div>
+  <div class="ctas"><a class="btn primary" href="https://github.com/mariennedosso/Gestational-Diabetes-Risk-Prediction" target="_blank">Source code</a></div>
+</div>
+<div class="wrap"><div class="stats"><div class="stat"><div class="k">Patient records</div><div class="v">3,525</div></div><div class="stat"><div class="k">Features kept</div><div class="v">12 of 15</div></div><div class="stat"><div class="k">Suspicious AUC flagged</div><div class="v">~0.98</div></div></div></div>
+<div class="wrap layout">
+  <aside class="toc"><div class="lbl">On this page</div><a href="#overview">Overview</a><a href="#data"><b>01</b>Data</a><a href="#pipeline"><b>02</b>Pipeline</a><a href="#check"><b>03</b>The AUC check</a><a href="#next"><b>04</b>Next steps</a></aside>
+  <article><div class="blk" id="overview"><h2>Overview</h2><p>Gestational diabetes can often be managed well when it's caught early. I'm building a binary classification pipeline in R to predict which patients are at risk, with a focus on doing each step carefully rather than chasing a high score.</p></div><div class="blk" id="data"><div class=num>01</div><h2>Data</h2><p>The public Gestational Diabetes Mellitus dataset on Kaggle: <strong>3,525 patient records</strong> collected in 2021 at two clinics in Tamil Nadu, India, with demographics, prenatal history, clinical measurements and lifestyle factors. The classes are imbalanced, about 61/39.</p></div><div class="blk" id="pipeline"><div class=num>02</div><h2>Pipeline</h2><ul><li><strong>Missing data:</strong> tested the missingness mechanisms, then compared median, KNN and multiple imputation (mice) with 5-fold cross-validation, and selected KNN.</li><li><strong>Feature selection:</strong> confirmed no multicollinearity (VIF below 2), compared stepwise (AIC) and LASSO selection, and kept 12 of 15 features.</li><li><strong>Imbalance:</strong> class weights and SMOTE applied inside each fold, so no synthetic data leaks into validation.</li><li><strong>Models:</strong> logistic regression and random forest.</li></ul></div><div class="blk" id="check"><div class=num>03</div><h2>The AUC check</h2><div class='key'><p>The model scored an AUC of <em>about 0.98</em>. Instead of reporting it, I tested it.</p></div><p style='margin-top:18px'>Drop-one-feature tests showed the result depends heavily on the dataset itself, so I documented it as a likely <strong>dataset limitation</strong>, not a real-world performance claim. Results that look too good usually are.</p></div><div class="blk" id="next"><div class=num>04</div><h2>Next steps</h2><ul><li>Validate on an external dataset.</li><li>Finish the model comparison and report calibrated, honest metrics.</li></ul></div></article>
+</div>
+<footer><div class="wrap">
+  <span>© 2026 Marienne Dosso</span>
+  <span><a href="mailto:mariennedosso@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/marienne-dosso" target="_blank">LinkedIn</a> · <a href="https://github.com/mariennedosso" target="_blank">GitHub</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Default Prediction | Marienne Dosso</title>
+<meta name="description" content="Case study: loan default prediction on 1.35M LendingClub loans with leakage prevention and model comparison.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fffdf9; --soft:#f3ece2; --line:#e8dfd2;
+  --ink:#2b1f1a; --text:#4a3d36; --muted:#86776c;
+  --accent:#8c2f39; --accent-soft:#f4e3e3; --ok:#2f7a4f;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+em.hl{font-style:italic;color:var(--accent)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.menu{display:flex;align-items:center;gap:28px;font-size:15px}
+.menu a{color:var(--text)}
+.menu a:hover,.menu a.active{color:var(--accent);text-decoration:none}
+.pill{background:var(--ink);color:#fff !important;padding:9px 18px;border-radius:999px;font-weight:500}
+.pill:hover{background:var(--accent)}
+
+/* buttons, tags */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:.2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);text-decoration:none}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--soft);text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,122,79,.15)}
+
+/* sections */
+section{padding:84px 0}
+.num{font-family:var(--serif);color:var(--accent);font-size:15px;margin-bottom:4px}
+h2{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+h3{font-family:var(--serif);font-weight:400;color:var(--ink)}
+
+/* placeholder image */
+.shot{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2b1f1a,#4a2a2e);color:#e9d9cf;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative;overflow:hidden}
+.shot::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.shot b{font-family:var(--serif);font-weight:400;font-size:20px;position:relative;z-index:1}
+.shot .big{font-family:var(--serif);font-size:40px;line-height:1.05;color:#fff;position:relative;z-index:1}
+.shot .big i{color:#e9a7ad;font-style:normal}
+.shot.pic{padding:0;background:#fff;border:1px solid var(--line)}
+.shot.pic::after{display:none}
+.shot.pic img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.shot.pic.fit img{object-fit:contain;padding:8px}
+figure img.full{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot small{font-size:12px;opacity:.7;position:relative;z-index:1}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  h2{font-size:32px}
+  .menu a.hide{display:none}
+  .menu{gap:16px}
+}
+
+.head{padding:56px 0 34px}
+.back{font-size:14px;font-weight:500}
+.head .date{color:var(--muted);font-size:14px;margin-top:22px}
+.head h1{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1.05;color:var(--ink);margin:6px 0 10px}
+.head .tagline{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--accent);margin-bottom:20px}
+.head .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0 36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .v{font-family:var(--serif);font-size:38px;color:var(--ink);line-height:1.15}
+.stat .v span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:200px 1fr;gap:56px;padding-bottom:90px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.toc a{display:block;padding:5px 0;color:var(--text)}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc a b{color:var(--accent);font-weight:500;margin-right:6px}
+article{max-width:740px}
+article .blk{margin-bottom:56px;scroll-margin-top:96px}
+article .num{margin-bottom:0}
+article h2{font-size:32px;margin-bottom:14px}
+article p{margin-bottom:14px;font-size:17px}
+article ul{margin:0 0 14px 20px}
+article li{margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.q b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums}
+figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:10px 0 20px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.key{background:var(--ink);color:#f1e6dc;border-radius:18px;padding:28px 30px}
+.key p{color:#f1e6dc;margin:0;font-family:var(--serif);font-size:21px;line-height:1.45}
+.key em{color:#f0b7bc}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .stats{grid-template-columns:1fr}
+  .head h1{font-size:40px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html">M<span>.</span>D</a>
+  <div class="menu">
+    <a href="index.html" class=" hide">Home</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="Marienne_Dosso_Resume.pdf" target="_blank" class="hide">Resume</a>
+    <a href="index.html#contact" class="pill">Let's talk</a>
+  </div>
+</div></nav>
+
+<div class="wrap head">
+  <a class="back" href="portfolio.html">← Back to portfolio</a>
+  <div class="date">May 2026 – Sep 2026 · BuildersLab · Data Scientist &amp; Team Co-Lead (4-person team)</div>
+  <h1>Loan Default Prediction</h1>
+  <div class="tagline">Credit risk modeling on 1.35 million LendingClub loans</div>
+  <div class="tags"><span class="tag">Credit risk</span><span class="tag">Python</span><span class="tag">LightGBM</span><span class="tag">CatBoost</span><span class="tag">scikit-learn</span><span class="tag">Feature engineering</span><span class="tag">Imbalanced data</span></div>
+  <div class="ctas"><a class="btn primary" href="https://github.com/mariennedosso/Credit-Risk-Prediction" target="_blank">Source code</a></div>
+</div>
+<div class="wrap"><div class="stats"><div class="stat"><div class="k">Loans</div><div class="v">1.35M</div></div><div class="stat"><div class="k">Leakage features removed</div><div class="v">44</div></div><div class="stat"><div class="k">ROC-AUC</div><div class="v">0.66 <span>→</span> 0.73</div></div></div></div>
+<div class="wrap layout">
+  <aside class="toc"><div class="lbl">On this page</div><a href="#overview">Overview</a><a href="#problem"><b>01</b>The problem</a><a href="#data"><b>02</b>Data &amp; leakage</a><a href="#features"><b>03</b>Features</a><a href="#experiments"><b>04</b>Experiments</a><a href="#results"><b>05</b>Results</a><a href="#lessons"><b>06</b>Lessons</a></aside>
+  <article><div class="blk" id="overview"><h2>Overview</h2><p>A lender wants to know, at the moment of approval, which borrowers are likely to default. I co-led a 4-person BuildersLab team that built a default prediction model on LendingClub loans from 2007 to 2018.</p></div><div class="blk" id="problem"><div class=num>01</div><h2>The problem</h2><p>Only about <strong>21%</strong> of loans default, so a model can look accurate while missing most defaults. And many columns in the data were only recorded <em>after</em> a loan was approved. A model that uses them looks excellent in testing and fails in real life.</p></div><div class="blk" id="data"><div class=num>02</div><h2>Data &amp; leakage</h2><ul><li><strong>1.35 million loans</strong> from LendingClub (2007–2018), with 21% defaults.</li><li><strong>Removed 44 post-approval features,</strong> such as the interest rate, LendingClub's internal grade and payment history. They aren't known when the decision is made.</li><li><strong>Handled missing values by their cause:</strong> joint-application fields are empty for single applicants, some fields describe events that never happened, and some fields were only added in later years. Each case got its own treatment.</li></ul></div><div class="blk" id="features"><div class=num>03</div><h2>Features</h2><ul><li><strong>Credit risk features:</strong> average FICO score and FICO risk buckets, loan-to-income and debt-to-income ratios, and length of credit history.</li><li><strong>Feature selection:</strong> reduced 104 features to 64 using Random Forest cumulative importance.</li></ul></div><div class="blk" id="experiments"><div class=num>04</div><h2>Experiments</h2><p>Every run was logged with the same metrics, changing one thing at a time. PR-AUC was the main metric, because only 21% of loans default.</p><table><tr><th>Run</th><th>What changed</th><th>ROC-AUC</th><th>PR-AUC</th><th>Default recall</th></tr><tr><td>1</td><td>Logistic regression baseline</td><td class='n'>0.661</td><td class='n'>0.340</td><td class='n'>0.66</td></tr><tr><td>1</td><td>LightGBM, default settings</td><td class='n'>0.728</td><td class='n'>0.421</td><td class='n'>0.67</td></tr><tr><td><strong>2</strong></td><td><strong>LightGBM tuned (RandomizedSearchCV)</strong></td><td class='n'><strong>0.732</strong></td><td class='n'><strong>0.427</strong></td><td class='n'><strong>0.67</strong></td></tr><tr><td>3</td><td>LightGBM + SMOTE</td><td class='n'>0.729</td><td class='n'>0.423</td><td class='n'>0.13</td></tr><tr><td>3</td><td>LightGBM + undersampling</td><td class='n'>0.731</td><td class='n'>0.426</td><td class='n'>0.68</td></tr><tr><td>4</td><td>F1-optimal threshold (0.526)</td><td class='n'>0.732</td><td class='n'>0.427</td><td class='n'>0.63</td></tr><tr><td>5</td><td>CatBoost</td><td class='n'>0.730</td><td class='n'>0.423</td><td class='n'>0.67</td></tr></table><ul><li><strong>Tuning barely helped</strong> (PR-AUC 0.421 → 0.427), so the default settings were already close to their limit.</li><li><strong>SMOTE failed:</strong> default recall fell from 0.67 to 0.13, likely because SMOTE creates fractional values for one-hot features. Class weighting was kept.</li><li><strong>The F1-optimal threshold was rejected:</strong> it missed about 2,500 more defaults, and in credit risk a missed default usually costs more than a false alarm.</li><li><strong>CatBoost matched LightGBM</strong> but didn't beat it, which suggests the ceiling comes from the features, not the algorithm.</li></ul></div><div class="blk" id="results"><div class=num>05</div><h2>Results</h2><figure><img class='full' src='images/loan-default-roc-pr.png' alt='ROC and precision-recall curves'><figcaption>ROC and precision-recall curves on the test set (273K loans): LightGBM beats the logistic regression baseline at every threshold.</figcaption></figure><table><tr><th>Metric</th><th>Result</th></tr><tr><td>ROC-AUC</td><td>0.66 → 0.73</td></tr><tr><td>PR-AUC</td><td>0.34 → 0.42, about 2x the 21% default rate</td></tr><tr><td>Defaults caught</td><td>67% at the chosen threshold</td></tr></table></div><div class="blk" id="lessons"><div class=num>06</div><h2>Lessons</h2><div class="key"><p>The biggest gain didn't come from a fancier model. It came from <em>removing information the model shouldn't have</em>, so its scores could be trusted.</p></div><ul style="margin-top:18px"><li><strong>Leakage checks come first.</strong> Post-approval features would have inflated every result.</li><li><strong>Threshold choice is a business decision.</strong> Catching more defaults means flagging more good borrowers.</li><li><strong>Co-leading</strong> meant splitting the work, tracking experiments, and keeping the team aligned on one evaluation method.</li></ul></div></article>
+</div>
+<footer><div class="wrap">
+  <span>© 2026 Marienne Dosso</span>
+  <span><a href="mailto:mariennedosso@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/marienne-dosso" target="_blank">LinkedIn</a> · <a href="https://github.com/mariennedosso" target="_blank">GitHub</a></span>
+</div></footer>
+</body>
+</html>
