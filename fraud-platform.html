@@ -179,7 +179,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
     <div class="blk" id="architecture">
       <div class="num">02</div><h2>Architecture</h2>
       <figure>
-        <a href="images/fraud-architecture.png" target="_blank"><img class="full" src="images/fraud-architecture.png" alt="Platform architecture diagram"></a>
+        <a href="fraud-architecture.png" target="_blank"><img class="full" src="fraud-architecture.png" alt="Platform architecture diagram"></a>
         <figcaption>Click to open the full-size diagram. Transactions and complaints flow through Kafka. Spark processes them and scores transactions with the MLlib model. Scores go to MySQL, complaints to Cassandra, and history to Hadoop HDFS for retraining.</figcaption>
       </figure>
       <table>
