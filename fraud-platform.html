@@ -67,6 +67,10 @@ h3{font-family:var(--serif);font-weight:400;color:var(--ink)}
 .shot.pic img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
 .shot.pic.fit img{object-fit:contain;padding:8px}
 figure img.full{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 20px}
+.gallery figure{margin:0;padding:12px}
+.gallery figcaption{font-size:13.5px}
+@media (max-width:860px){.gallery{grid-template-columns:1fr}}
 .shot small{font-size:12px;opacity:.7;position:relative;z-index:1}
 
 footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
@@ -188,8 +192,17 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
         <tr><td>Storage</td><td>Hadoop HDFS</td><td>Keeps history for retraining</td></tr>
         <tr><td>Processing &amp; scoring</td><td>Apache Spark, Spark MLlib</td><td>Builds features and scores each transaction</td></tr>
         <tr><td>Serving</td><td>MySQL, Apache Cassandra</td><td>Stores scores and complaints for investigation</td></tr>
-        <tr><td>Monitoring</td><td>Streamlit dashboard</td><td>Lets analysts review flagged orders</td></tr>
+        <tr><td>Monitoring</td><td>Streamlit dashboard</td><td>Lets analysts investigate flagged orders and managers track performance</td></tr>
       </table>
+      <h3 style="font-size:22px;margin:26px 0 10px">The analyst dashboard</h3>
+      <div class="gallery">
+        <figure><a href="fraud-dash-overview.jpg" target="_blank"><img class="full" src="fraud-dash-overview.jpg" alt="Overview"></a><figcaption>Overview: transactions scored this month, the flagged rate, and how many orders the model approved, sent to review or blocked.</figcaption></figure>
+        <figure><a href="fraud-dash-investigation.jpg" target="_blank"><img class="full" src="fraud-dash-investigation.jpg" alt="Investigation case"></a><figcaption>Investigation case: each flagged transaction shows its risk score, the model’s decision and linked complaints, with space for the analyst’s notes and decision.</figcaption></figure>
+        <figure><a href="fraud-dash-management.jpg" target="_blank"><img class="full" src="fraud-dash-management.jpg" alt="Management view"></a><figcaption>Management view: approval, review, block and flagged rates for the business.</figcaption></figure>
+        <figure><a href="fraud-dash-complaints.jpg" target="_blank"><img class="full" src="fraud-dash-complaints.jpg" alt="Complaint analytics"></a><figcaption>Complaint analytics: volume over time, categories and status.</figcaption></figure>
+        <figure><a href="fraud-dash-monitoring.jpg" target="_blank"><img class="full" src="fraud-dash-monitoring.jpg" alt="System monitoring"></a><figcaption>System monitoring: live health checks for Kafka, Spark, HDFS, Cassandra, MySQL and the streaming pipeline.</figcaption></figure>
+        <figure><a href="fraud-dash-retraining.jpg" target="_blank"><img class="full" src="fraud-dash-retraining.jpg" alt="Model &amp; retraining"></a><figcaption>Model &amp; retraining: each night, a candidate model is compared with the live one on the newest data and only replaces it if it scores better.</figcaption></figure>
+      </div>
     </div>
 
     <div class="blk" id="data">
@@ -226,10 +239,6 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
         <tr><td><strong>With my features and model comparison</strong></td><td class="n"><strong>42</strong></td><td class="n"><strong>0.371</strong></td></tr>
       </table>
       <p>The team approved the improved model. The final deployed system kept the original version.</p>
-      <figure>
-        <div class="shot"><small>Screenshot placeholder</small><b>Fraud analyst dashboard</b></div>
-        <figcaption>The platform’s dashboard, where analysts review flagged transactions.</figcaption>
-      </figure>
     </div>
 
     <div class="blk" id="results">
